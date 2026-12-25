@@ -28,8 +28,14 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('TV Bolivia',
-                  style: Theme.of(context).textTheme.headlineLarge),
+              Row(
+                children: [
+                  const _BoliviaFlag(),
+                  const SizedBox(width: 16),
+                  Text('TV Bolivia',
+                      style: Theme.of(context).textTheme.headlineLarge),
+                ],
+              ),
               const SizedBox(height: 4),
               Text('Señal abierta en vivo',
                   style: Theme.of(context).textTheme.titleMedium),
@@ -72,6 +78,29 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Bandera de Bolivia: rojo, amarillo y verde en franjas horizontales.
+class _BoliviaFlag extends StatelessWidget {
+  const _BoliviaFlag();
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(4),
+      child: SizedBox(
+        width: 54,
+        height: 36,
+        child: Column(
+          children: const [
+            Expanded(child: ColoredBox(color: Color(0xFFD52B1E), child: SizedBox.expand())),
+            Expanded(child: ColoredBox(color: Color(0xFFF9E300), child: SizedBox.expand())),
+            Expanded(child: ColoredBox(color: Color(0xFF007934), child: SizedBox.expand())),
+          ],
         ),
       ),
     );
